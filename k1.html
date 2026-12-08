@@ -109,6 +109,8 @@ var Q=[
 {t:'Dokkai 2',p:'田中さんは日本語の試験に合格するために、毎日一時間勉強することにしました。最初はなかなか漢字が覚えられませんでしたが、今は少しずつ慣れてきました。分からない時は、先生に相談します。',q:'田中さんが決めたことは何ですか。',o:['先生に相談すること','毎日一時間勉強すること','試験を受けないこと','漢字をやめること'],a:1,e:'毎日一時間勉強することにしました: ia memutuskan belajar satu jam setiap hari.'},
 {t:'Dokkai 2',p:'田中さんは日本語の試験に合格するために、毎日一時間勉強することにしました。最初はなかなか漢字が覚えられませんでしたが、今は少しずつ慣れてきました。分からない時は、先生に相談します。',q:'今の田中さんの様子として、正しいのはどれですか。',o:['漢字に少しずつ慣れてきた','漢字がまったく覚えられない','先生に相談しない','もう試験に合格した'],a:0,e:'今は少しずつ慣れてきました: sekarang ia mulai terbiasa dengan kanji sedikit demi sedikit.'}
 ];
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+shuffle(Q);
 var N=Q.length, ans=new Array(N).fill(-1), done=false;
 var form=document.getElementById('quiz'), btn=document.getElementById('finish');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -171,7 +173,7 @@ btn.addEventListener('click',function(){
 });
 function reset(){
   ans=new Array(N).fill(-1); done=false; form.classList.remove('locked');
-  document.getElementById('res').hidden=true; render(); update();
+  document.getElementById('res').hidden=true; shuffle(Q); render(); update();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 render(); update();

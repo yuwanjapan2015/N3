@@ -382,6 +382,8 @@ var Q=[
 "e": "むしろ = justru, lebih tepatnya."
 }
 ];
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+shuffle(Q);
 var N=Q.length, ans=new Array(N).fill(-1), done=false;
 var form=document.getElementById('quiz'), btn=document.getElementById('finish');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -444,7 +446,7 @@ btn.addEventListener('click',function(){
 });
 function reset(){
   ans=new Array(N).fill(-1); done=false; form.classList.remove('locked');
-  document.getElementById('res').hidden=true; render(); update();
+  document.getElementById('res').hidden=true; shuffle(Q); render(); update();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 render(); update();

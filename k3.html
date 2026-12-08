@@ -410,6 +410,8 @@ var Q=[
 "p": "田中さんは来年、留学するために毎月二万円ずつ貯金しています。家賃が高いので、外食をなるべく減らしました。今は自分で料理するようになり、前より無駄な物を買わなくなりました。"
 }
 ];
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+shuffle(Q);
 var N=Q.length, ans=new Array(N).fill(-1), done=false;
 var form=document.getElementById('quiz'), btn=document.getElementById('finish');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -472,7 +474,7 @@ btn.addEventListener('click',function(){
 });
 function reset(){
   ans=new Array(N).fill(-1); done=false; form.classList.remove('locked');
-  document.getElementById('res').hidden=true; render(); update();
+  document.getElementById('res').hidden=true; shuffle(Q); render(); update();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 render(); update();
