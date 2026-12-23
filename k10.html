@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kuis N2 Hari 10</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: satu kolom sempit, soal berurutan, bilah progres menempel di atas, hasil muncul di bawah setelah Finish */
+:root{
+  --bg:#f6f7fa; --surface:#ffffff; --fg:#1b1f2a; --muted:#5c6475; --line:#d9dde6;
+  --accent:#2c4f9e; --accent-fg:#ffffff; --pick:#e6ecfa; --good:#17663a; --good-bg:#e3f3ea; --bad:#a32424; --bad-bg:#fbe7e7;
+  --font-body:'Inter','Noto Sans JP',system-ui,sans-serif; --font-jp:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151c; --surface:#1b2029; --fg:#e8ebf2; --muted:#a2a9b8; --line:#333a48;
+  --accent:#8fb0ff; --accent-fg:#101624; --pick:#26324f; --good:#7ddba0; --good-bg:#17301f; --bad:#ff9d9d; --bad-bg:#3a1c1c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151c; --surface:#1b2029; --fg:#e8ebf2; --muted:#a2a9b8; --line:#333a48;
+  --accent:#8fb0ff; --accent-fg:#101624; --pick:#26324f; --good:#7ddba0; --good-bg:#17301f; --bad:#ff9d9d; --bad-bg:#3a1c1c; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:1.5rem;margin:0 0 4px;font-family:var(--font-jp);text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.bar-row{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.track{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);transition:width .2s}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px;margin:0 0 12px;min-width:0}
+.q legend{padding:0}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.qt{font-family:var(--font-jp);font-size:1.05rem;font-weight:500;margin:0 0 10px;overflow-wrap:anywhere}
+.passage{font-family:var(--font-jp);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px;font-size:.95rem;line-height:1.8}
+.opt{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer;font-family:var(--font-jp);overflow-wrap:anywhere}
+.opt input{margin-top:5px;accent-color:var(--accent);flex:none}
+.opt:has(input:checked){background:var(--pick);border-color:var(--accent)}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.locked .opt{cursor:default}
+.opt.right{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.act{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+button{font:inherit;min-height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.hint{color:var(--muted);font-size:.85rem}
+.res{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.score{font-size:2.2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.res h2{font-size:1.05rem;margin:18px 0 8px}
+.rv{border-top:1px solid var(--line);padding:12px 0}
+.rv .qt{margin-bottom:6px}
+.line{font-size:.92rem;font-family:var(--font-jp)}
+.line b.n{color:var(--bad)} .line b.y{color:var(--good)}
+.ex{margin:6px 0 0;font-size:.92rem;color:var(--muted)}
+</style>
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <h1>JLPT N3·N2 クイズ · Hari 10</h1>
+  <p class="lead">27 soal dari materi Hari 10 (fokus N2): bacaan kanji, arti kata, menulis kanji, bunpou, dan dokkai. Jawab semua, lalu tekan Finish.</p>
+
+  <div class="bar" role="status">
+    <div class="bar-row"><span id="cnt">Terjawab 0 / 27</span><span id="pct">0%</span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <form id="quiz" novalidate></form>
+
+  <div class="act">
+    <button type="button" id="finish" disabled>Finish</button>
+    <span class="hint" id="hint">Tombol aktif setelah semua soal terjawab.</span>
+  </div>
+
+  <section class="res" id="res" hidden aria-live="polite"></section>
+</div>
+
+<script>
+var Q=[
+{
+"t": "Bacaan kanji · N2",
+"q": "信頼",
+"o": [
+"しんらえ",
+"しんいら",
+"しんらい",
+"んしらい"
+],
+"a": 2,
+"e": "信頼 dibaca しんらい (kepercayaan)."
+},
+{
+"t": "Bacaan kanji · N2",
+"q": "尊敬",
+"o": [
+"んそけい",
+"そんけい",
+"そんいけ",
+"そんげい"
+],
+"a": 1,
+"e": "尊敬 dibaca そんけい (menghormati)."
+},
+{
+"t": "Bacaan kanji · N2",
+"q": "遠慮",
+"o": [
+"えんろょ",
+"えりょ",
+"いんりょ",
+"えんりょ"
+],
+"a": 3,
+"e": "遠慮 dibaca えんりょ (sungkan, segan)."
+},
+{
+"t": "Bacaan kanji · N2",
+"q": "配慮",
+"o": [
+"いはりょ",
+"はえりょ",
+"はいろょ",
+"はいりょ"
+],
+"a": 3,
+"e": "配慮 dibaca はいりょ (perhatian, empati)."
+},
+{
+"t": "Bacaan kanji · N2",
+"q": "誤解",
+"o": [
+"こかい",
+"ごいか",
+"ごかえ",
+"ごかい"
+],
+"a": 3,
+"e": "誤解 dibaca ごかい (salah paham)."
+},
+{
+"t": "Bacaan kanji · N2",
+"q": "反省",
+"o": [
+"はせんい",
+"はんせえ",
+"はんせい",
+"はんいせ"
+],
+"a": 2,
+"e": "反省 dibaca はんせい (introspeksi)."
+},
+{
+"t": "Bacaan kanji · N2",
+"q": "迷惑",
+"o": [
+"いめわく",
+"みいわく",
+"めいわく",
+"めいはく"
+],
+"a": 2,
+"e": "迷惑 dibaca めいわく (gangguan, merepotkan)."
+},
+{
+"t": "Bacaan kanji · N2",
+"q": "感謝",
+"o": [
+"かんじゃ",
+"かしんゃ",
+"がんしゃ",
+"かんしゃ"
+],
+"a": 3,
+"e": "感謝 dibaca かんしゃ (terima kasih, syukur)."
+},
+{
+"t": "Arti kata · N2",
+"q": "納得",
+"o": [
+"ketidakpuasan",
+"paham, menerima",
+"watak, sifat",
+"sungkan, segan"
+],
+"a": 1,
+"e": "納得 (なっとく) berarti paham, menerima."
+},
+{
+"t": "Arti kata · N2",
+"q": "同情",
+"o": [
+"sikap",
+"penyesalan",
+"pertengkaran",
+"simpati, iba"
+],
+"a": 3,
+"e": "同情 (どうじょう) berarti simpati, iba."
+},
+{
+"t": "Arti kata · N2",
+"q": "自慢",
+"o": [
+"bangga, pamer",
+"sikap",
+"sungkan, segan",
+"pertengkaran"
+],
+"a": 0,
+"e": "自慢 (じまん) berarti bangga, pamer."
+},
+{
+"t": "Arti kata · N2",
+"q": "不満",
+"o": [
+"sikap",
+"terima kasih, syukur",
+"akrab, dekat",
+"ketidakpuasan"
+],
+"a": 3,
+"e": "不満 (ふまん) berarti ketidakpuasan."
+},
+{
+"t": "Arti kata · N2",
+"q": "緊張",
+"o": [
+"watak, sifat",
+"kepercayaan",
+"cemas, khawatir",
+"tegang, gugup"
+],
+"a": 3,
+"e": "緊張 (きんちょう) berarti tegang, gugup."
+},
+{
+"t": "Menulis kanji · N2",
+"q": "「こうかい」を漢字で書くと？",
+"o": [
+"後侮",
+"侯悔",
+"後悔",
+"後梅"
+],
+"a": 2,
+"e": "こうかい = 後悔 (penyesalan)."
+},
+{
+"t": "Menulis kanji · N2",
+"q": "「ふあん」を漢字で書くと？",
+"o": [
+"木安",
+"不宴",
+"不安",
+"不案"
+],
+"a": 2,
+"e": "ふあん = 不安 (cemas, khawatir)."
+},
+{
+"t": "Menulis kanji · N2",
+"q": "「あいて」を漢字で書くと？",
+"o": [
+"想手",
+"相手",
+"相乎",
+"相平"
+],
+"a": 1,
+"e": "あいて = 相手 (lawan, pihak lain)."
+},
+{
+"t": "Bunpou · N3",
+"q": "彼は何も知らない（　）、えらそうに話す。",
+"o": [
+"おかげで",
+"ために",
+"くせに",
+"ところに"
+],
+"a": 2,
+"e": "～くせに = padahal (nada mengkritik). Padahal tidak tahu apa-apa, bicaranya sok."
+},
+{
+"t": "Bunpou · N3",
+"q": "子どもの（　）、大人のようなことを言う。",
+"o": [
+"ように",
+"ほどに",
+"くせに",
+"せいで"
+],
+"a": 2,
+"e": "Nの + くせに = padahal masih anak-anak, bicaranya seperti orang dewasa."
+},
+{
+"t": "Bunpou · N2",
+"q": "安い（　）、買いすぎるのはよくない。",
+"o": [
+"からといって",
+"ばかりか",
+"からこそ",
+"せいで"
+],
+"a": 0,
+"e": "～からといって～のはよくない = meski murah, tidak baik membeli kebanyakan."
+},
+{
+"t": "Bunpou · N2",
+"q": "日本に住んでいる（　）、日本語が上手とは限らない。",
+"o": [
+"おかげで",
+"ついでに",
+"からといって",
+"くせに"
+],
+"a": 2,
+"e": "～からといって～とは限らない = tinggal di Jepang bukan berarti pasti pandai."
+},
+{
+"t": "Bunpou · N2",
+"q": "彼は英語（　）、中国語も話せる。",
+"o": [
+"ばかりか",
+"からといって",
+"くせに",
+"せいで"
+],
+"a": 0,
+"e": "～ばかりか～も = bukan hanya bahasa Inggris, bahkan bahasa Mandarin."
+},
+{
+"t": "Bunpou · N2",
+"q": "この薬は効かない（　）、副作用もある。",
+"o": [
+"ものの",
+"かわりに",
+"からこそ",
+"ばかりか"
+],
+"a": 3,
+"e": "効かないばかりか副作用もある = obat tak manjur, bahkan ada efek samping."
+},
+{
+"t": "Bunpou · N2",
+"q": "友だちの秘密だから、人に話す（　）。",
+"o": [
+"くせに",
+"ばかりか",
+"からといって",
+"わけにはいかない"
+],
+"a": 3,
+"e": "人に話すわけにはいかない = tidak bisa menceritakannya (karena rahasia teman)."
+},
+{
+"t": "Dokkai · N3",
+"q": "喧嘩の次の日、筆者はどうしましたか。",
+"o": [
+"すぐに謝った",
+"どうしても謝れなかった",
+"メッセージを書いた",
+"友だちに会わなかった"
+],
+"a": 1,
+"e": "本文: どうしても謝れなかった。",
+"p": "友だちと喧嘩した次の日、私はどうしても謝れなかった。でも、友だちから「昨日はごめんね」とメッセージが来た。うれしくて、すぐに返事を書いた。"
+},
+{
+"t": "Dokkai · N3",
+"q": "メッセージを読んで、筆者はどう思いましたか。",
+"o": [
+"悲しかった",
+"不安になった",
+"腹が立った",
+"うれしかった"
+],
+"a": 3,
+"e": "本文: うれしくて、すぐに返事を書いた。",
+"p": "友だちと喧嘩した次の日、私はどうしても謝れなかった。でも、友だちから「昨日はごめんね」とメッセージが来た。うれしくて、すぐに返事を書いた。"
+},
+{
+"t": "Dokkai · N2",
+"q": "筆者が言いたいことは何ですか。",
+"o": [
+"感謝は心の中だけでいい",
+"親しい人には遠慮しなくていい",
+"親しい相手にも、感謝や配慮を言葉で伝えるべきだ",
+"相手の気持ちは考えなくていい"
+],
+"a": 2,
+"e": "親しい相手だからこそ、感謝や配慮を言葉にして伝えることが大切。",
+"p": "親しい人に対して、つい遠慮のない言い方をしてしまうことがある。しかし、親しいからといって、相手の気持ちを考えなくていいわけではない。むしろ、親しい相手だからこそ、感謝や配慮を言葉にして伝えることが大切だ。"
+},
+{
+"t": "Dokkai · N2",
+"q": "「遠慮のない言い方」とはどんな言い方ですか。",
+"o": [
+"小さい声での言い方",
+"短くて分かりやすい言い方",
+"とても丁寧な言い方",
+"相手に気を使わない言い方"
+],
+"a": 3,
+"e": "遠慮のない = tanpa sungkan, tidak menjaga perasaan lawan bicara.",
+"p": "親しい人に対して、つい遠慮のない言い方をしてしまうことがある。しかし、親しいからといって、相手の気持ちを考えなくていいわけではない。むしろ、親しい相手だからこそ、感謝や配慮を言葉にして伝えることが大切だ。"
+}
+];
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+shuffle(Q);
+var N=Q.length, ans=new Array(N).fill(-1), done=false;
+var form=document.getElementById('quiz'), btn=document.getElementById('finish');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function render(){
+  var h='';
+  Q.forEach(function(x,i){
+    h+='<fieldset class="q" id="q'+i+'" style="border:1px solid var(--line)"><legend><span class="tag">'+(i+1)+' / '+N+' · '+esc(x.t)+'</span></legend>';
+    if(x.p) h+='<div class="passage">'+esc(x.p)+'</div>';
+    h+='<p class="qt">'+esc(x.q)+'</p>';
+    x.o.forEach(function(o,j){
+      h+='<label class="opt" id="o'+i+'_'+j+'"><input type="radio" name="q'+i+'" id="r'+i+'_'+j+'" value="'+j+'"><span>'+(j+1)+'. '+esc(o)+'</span></label>';
+    });
+    h+='</fieldset>';
+  });
+  form.innerHTML=h;
+}
+function update(){
+  var n=ans.filter(function(v){return v>=0;}).length;
+  document.getElementById('cnt').textContent='Terjawab '+n+' / '+N;
+  document.getElementById('pct').textContent=Math.round(n/N*100)+'%';
+  document.getElementById('fill').style.width=(n/N*100)+'%';
+  btn.disabled=(n<N)||done;
+  document.getElementById('hint').textContent=n<N?'Tombol aktif setelah semua soal terjawab ('+(N-n)+' lagi).':'Semua terjawab. Tekan Finish untuk melihat hasil.';
+}
+form.addEventListener('change',function(e){
+  if(done||!e.target.name)return;
+  var i=parseInt(e.target.name.slice(1),10);
+  ans[i]=parseInt(e.target.value,10);
+  update();
+});
+btn.addEventListener('click',function(){
+  done=true; form.classList.add('locked');
+  var ok=0, wrong=[];
+  Q.forEach(function(x,i){
+    document.getElementById('r'+i+'_0');
+    for(var j=0;j<x.o.length;j++){document.getElementById('r'+i+'_'+j).disabled=true;}
+    document.getElementById('o'+i+'_'+x.a).classList.add('right');
+    if(ans[i]===x.a){ok++;} else {wrong.push(i); document.getElementById('o'+i+'_'+ans[i]).classList.add('wrong');}
+  });
+  var r=document.getElementById('res'), h='';
+  h+='<div class="score">'+ok+' / '+N+'</div>';
+  h+='<div class="hint">Nilai '+Math.round(ok/N*100)+'%. '+(wrong.length?('Ada '+wrong.length+' jawaban yang salah, penjelasannya di bawah.'):'Semua benar. Sempurna!')+'</div>';
+  if(wrong.length){
+    h+='<h2>Pembahasan jawaban yang salah</h2>';
+    wrong.forEach(function(i){
+      var x=Q[i];
+      h+='<div class="rv"><span class="tag">Soal '+(i+1)+' · '+esc(x.t)+'</span>';
+      if(x.p) h+='<div class="passage">'+esc(x.p)+'</div>';
+      h+='<p class="qt">'+esc(x.q)+'</p>';
+      h+='<div class="line"><b class="n">Jawabanmu:</b> '+(ans[i]+1)+'. '+esc(x.o[ans[i]])+'</div>';
+      h+='<div class="line"><b class="y">Yang benar:</b> '+(x.a+1)+'. '+esc(x.o[x.a])+'</div>';
+      h+='<p class="ex">'+esc(x.e)+'</p></div>';
+    });
+  }
+  h+='<div class="act"><button type="button" class="ghost" id="again">Ulangi kuis</button></div>';
+  r.innerHTML=h; r.hidden=false; btn.disabled=true;
+  document.getElementById('hint').textContent='Kuis selesai.';
+  r.scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('again').addEventListener('click',reset);
+});
+function reset(){
+  ans=new Array(N).fill(-1); done=false; form.classList.remove('locked');
+  document.getElementById('res').hidden=true; shuffle(Q); render(); update();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+render(); update();
+</script>
+
+</body>
+</html>
